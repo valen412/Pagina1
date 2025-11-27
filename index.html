@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clínica CIMA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* ------------------------------
+       ESTILOS GENERALES
+    --------------------------------*/
+    :root {
+      --color-principal: #2ECC71;
+      --color-secundario:#0E5E6F;
+      --color-fondo: #ffffff;
+      --color-texto: #2C3E50;
+      --color-blanco: #ffffff;
+      --color-acento: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ------------------------------
+       CABECERA Y MENÚ
+    --------------------------------*/
+    header {
+      background: linear-gradient(90deg, var(--color-principal), var(--color-secundario));
+      color: var(--color-blanco);
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-contenido {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icono {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--color-blanco);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .logo-texto h1 {
+      font-size: 20px;
+      margin-bottom: 2px;
+    }
+
+    .logo-texto span {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* ------------------------------
+       SECCIÓN HERO (PORTADA)
+    --------------------------------*/
+    .hero {
+      background: var(--color-blanco);
+      padding: 40px 20px 30px 20px;
+      border-bottom: 1px solid #dde3f0;
+    }
+
+    .hero-contenido {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+      align-items: center;
+    }
+
+    .hero-texto h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+      color: var(--color-secundario);
+    }
+
+    .hero-texto p {
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+
+    .hero-destacado {
+      background: #e2f6ff;
+      border-left: 4px solid var(--color-principal);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .hero-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+    }
+
+    .btn-primario {
+      background: var(--color-principal);
+      color: var(--color-blanco);
+    }
+
+    .btn-primario:hover {
+      background: var(--color-secundario);
+    }
+
+    .btn-secundario {
+      background: #ffffff;
+      color: var(--color-principal);
+      border: 1px solid var(--color-principal);
+    }
+
+    .btn-secundario:hover {
+      background: #f0fbff;
+    }
+
+    .hero-imagen {
+      background: linear-gradient(135deg, #e2f6ff, #f8feff);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      text-align: center;
+    }
+
+    .hero-imagen .circulo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 6px solid var(--color-principal);
+      margin: 0 auto 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: var(--color-principal);
+      background: #ffffff;
+    }
+
+    .hero-imagen p {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .hero-imagen span {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    /* ------------------------------
+       SECCIÓN SERVICIOS
+    --------------------------------*/
+    .seccion {
+      padding: 40px 20px;
+    }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .seccion-titulo {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--color-secundario);
+      text-align: center;
+    }
+
+    .seccion-subtitulo {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 25px;
+      color: #555;
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--color-blanco);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e1e6f0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-icono {
+      width: 35px;
+      height: 35px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e2f6ff;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #555;
+    }
+
+    .card span {
+      font-size: 12px;
+      color: var(--color-principal);
+      margin-top: 4px;
+    }
+
+    /* ------------------------------
+       SECCIÓN ESPECIALIDADES
+    --------------------------------*/
+    .especialidades-lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .especialidad-item {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--color-principal);
+      font-size: 14px;
+    }
+
+    .especialidad-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--color-secundario);
+    }
+
+    /* ------------------------------
+       SECCIÓN EQUIPO MÉDICO
+    --------------------------------*/
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .doctor-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid #dde3f0;
+      text-align: center;
+    }
+
+    .doctor-foto {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 10px auto;
+      background: #e2f6ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: var(--color-principal);
+      border: 3px solid var(--color-principal);
+    }
+
+    .doctor-card h3 {
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .doctor-card span {
+      font-size: 13px;
+      color: #555;
+    }
+
+    .doctor-card p {
+      font-size: 13px;
+      margin-top: 6px;
+      color: #555;
+    }
+
+    /* ------------------------------
+       SECCIÓN HORARIOS
+    --------------------------------*/
+    .tabla-horario {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .tabla-horario th,
+    .tabla-horario td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #edf0f7;
+      text-align: left;
+    }
+
+    .tabla-horario thead {
+      background: #e2f6ff;
+    }
+
+    .tabla-horario th {
+      color: var(--color-secundario);
+    }
+
+    .tabla-horario tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ------------------------------
+       SECCIÓN CONTACTO
+    --------------------------------*/
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    form {
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid #dde3f0;
+    }
+
+    .campo {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #cfd5e5;
+      font-size: 13px;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .info-contacto {
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid #dde3f0;
+      font-size: 14px;
+    }
+
+    .info-contacto p {
+      margin-bottom: 8px;
+    }
+
+    .badge-urgencias {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #ffecec;
+      color: #b30000;
+      font-size: 12px;
+    }
+
+    /* ------------------------------
+       SECCIÓN TESTIMONIOS
+    --------------------------------*/
+    .testimonios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .testimonio {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid #dde3f0;
+      font-size: 13px;
+      position: relative;
+    }
+
+    .testimonio::before {
+      content: "“";
+      font-size: 40px;
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      color: var(--color-principal);
+      opacity: 0.15;
+    }
+
+    .testimonio strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--color-secundario);
+    }
+
+    /* ------------------------------
+       PIE DE PÁGINA
+    --------------------------------*/
+    footer {
+      background: #0b2235;
+      color: #c9d4e4;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    .footer-contenido {
+      max-width: 1100px;
+      margin: 0 auto;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .footer-contenido a {
+      color: #e2f6ff;
+      font-size: 12px;
+    }
+
+    /* ------------------------------
+       RESPONSIVE
+    --------------------------------*/
+    @media (max-width: 800px) {
+      .hero-contenido {
+        grid-template-columns: 1fr;
+      }
+
+      .contacto-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-contenido {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav ul {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        padding-top: 25px;
+      }
+
+      .hero-texto h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header>
+    <div class="header-contenido">
+      <div class="logo">
+        <div class="logo-icono">+</div>
+        <div class="logo-texto">
+          <h1>Clínica CIMA</h1>
+          <span>Medicina integral para toda la familia</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#especialidades">Especialidades</a></li>
+          <li><a href="#equipo">Equipo médico</a></li>
+          <li><a href="#horarios">Horarios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-contenido">
+      <div class="hero-texto">
+        <h2>Tu salud, nuestra prioridad cada día</h2>
+        <p>
+          En Clínica CIMA ofrecemos atención médica oportuna y humanizada, respaldada por un equipo interdisciplinario
+          de especialistas. Nos enfocamos en la prevención, el diagnóstico temprano y el acompañamiento continuo.
+        </p>
+        <div class="hero-destacado">
+          Agenda tus citas generales y especializadas, exámenes de laboratorio y controles de rutina en un solo lugar.
+        </div>
+        <div class="hero-botones">
+          <a href="#contacto" class="btn btn-primario">Agendar cita</a>
+          <a href="#servicios" class="btn btn-secundario">Ver servicios</a>
+        </div>
+      </div>
+
+      <div class="hero-imagen">
+        <div class="circulo">⚕️</div>
+        <p>Consultas presenciales y telemedicina</p>
+        <span>Atención de lunes a sábado, con urgencias las 24 horas.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="seccion" id="servicios">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Servicios principales</h2>
+      <p class="seccion-subtitulo">
+        Contamos con una amplia gama de servicios para el cuidado integral de tu salud y la de tu familia.
+      </p>
+
+      <div class="servicios-grid">
+        <article class="card">
+          <div class="card-icono">🩺</div>
+          <h3>Medicina general</h3>
+          <p>
+            Valoración inicial, control de enfermedades crónicas, manejo de síntomas frecuentes y orientación en hábitos saludables.
+          </p>
+          <span>Atención para todas las edades.</span>
+        </article>
+
+        <article class="card">
+          <div class="card-icono">👶</div>
+          <h3>Pediatría</h3>
+          <p>
+            Controles de crecimiento y desarrollo, vacunación, seguimiento nutricional y atención integral para niños y niñas.
+          </p>
+          <span>Desde el nacimiento hasta la adolescencia.</span>
+        </article>
+
+        <article class="card">
+          <div class="card-icono">💓</div>
+          <h3>Cardiología</h3>
+          <p>
+            Evaluación del corazón, electrocardiogramas, control de hipertensión, seguimiento de infartos y factores de riesgo cardiovascular.
+          </p>
+          <span>Prevención y tratamiento especializado.</span>
+        </article>
+
+        <article class="card">
+          <div class="card-icono">🧪</div>
+          <h3>Laboratorio clínico</h3>
+          <p>
+            Exámenes de sangre, orina y otros análisis de rutina o especializados, con resultados confiables y oportunos.
+          </p>
+          <span>Resultados en línea y en sede.</span>
+        </article>
+
+        <article class="card">
+          <div class="card-icono">🧠</div>
+          <h3>Psicología clínica</h3>
+          <p>
+            Atención en salud mental, manejo de ansiedad, depresión, duelos y apoyo emocional para pacientes y familias.
+          </p>
+          <span>Sesiones individuales y familiares.</span>
+        </article>
+
+        <article class="card">
+          <div class="card-icono">🧍</div>
+          <h3>Fisioterapia y rehabilitación</h3>
+          <p>
+            Procesos de recuperación física después de cirugías, accidentes o lesiones musculares y articulares.
+          </p>
+          <span>Programas personalizados.</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPECIALIDADES -->
+  <section class="seccion" id="especialidades">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Especialidades médicas</h2>
+      <p class="seccion-subtitulo">
+        Nuestro equipo está conformado por profesionales expertos en diferentes áreas de la medicina.
+      </p>
+
+      <div class="especialidades-lista">
+        <div class="especialidad-item">
+          <strong>Medicina interna</strong>
+          Manejo integral de adultos con enfermedades crónicas como diabetes, hipertensión, enfermedades autoinmunes y otros trastornos sistémicos.
+        </div>
+        <div class="especialidad-item">
+          <strong>Ginecología y obstetricia</strong>
+          Controles prenatales, planificación familiar, salud sexual y reproductiva, chequeos ginecológicos periódicos.
+        </div>
+        <div class="especialidad-item">
+          <strong>Dermatología</strong>
+          Diagnóstico y tratamiento de enfermedades de la piel, cabello y uñas, así como asesoría en cuidado y protección solar.
+        </div>
+        <div class="especialidad-item">
+          <strong>Nutrición y dietética</strong>
+          Planes alimenticios personalizados para control de peso, enfermedades metabólicas y mejora del rendimiento físico.
+        </div>
+        <div class="especialidad-item">
+          <strong>Oftalmología</strong>
+          Valoración visual, detección temprana de problemas oculares, adaptación de lentes y seguimiento de enfermedades visuales.
+        </div>
+        <div class="especialidad-item">
+          <strong>Odontología general</strong>
+          Limpieza, restauraciones, extracción de piezas dentales, educación en higiene oral y cuidado preventivo.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO MÉDICO -->
+  <section class="seccion" id="equipo">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Nuestro equipo médico</h2>
+      <p class="seccion-subtitulo">
+        Profesionales con experiencia y vocación de servicio, comprometidos con tu bienestar.
+      </p>
+
+      <div class="equipo-grid">
+        <article class="doctor-card">
+          <div class="doctor-foto">👨‍⚕️</div>
+          <h3>Dr. Carlos Rojas</h3>
+          <span>Medicina interna</span>
+          <p>
+            Especialista en enfermedades crónicas, con énfasis en el manejo integral del paciente adulto y adulto mayor.
+          </p>
+        </article>
+
+        <article class="doctor-card">
+          <div class="doctor-foto">👩‍⚕️</div>
+          <h3>Dra. Laura Gómez</h3>
+          <span>Pediatría</span>
+          <p>
+            Con amplia experiencia en controles de crecimiento, vacunación y promoción de estilos de vida saludables en la infancia.
+          </p>
+        </article>
+
+        <article class="doctor-card">
+          <div class="doctor-foto">👩‍⚕️</div>
+          <h3>Dra. Ana Rodríguez</h3>
+          <span>Ginecología y obstetricia</span>
+          <p>
+            Acompaña los procesos de salud de la mujer en todas las etapas, con enfoque respetuoso y humanizado.
+          </p>
+        </article>
+
+        <article class="doctor-card">
+          <div class="doctor-foto">👨‍⚕️</div>
+          <h3>Dr. Jorge Martínez</h3>
+          <span>Cardiología</span>
+          <p>
+            Especializado en prevención de enfermedades cardiovasculares y rehabilitación cardíaca.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORARIOS -->
+  <section class="seccion" id="horarios">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Horarios de atención</h2>
+      <p class="seccion-subtitulo">
+        Consulta nuestros horarios de atención presencial y telemedicina.
+      </p>
+
+      <table class="tabla-horario">
+        <thead>
+          <tr>
+            <th>Día</th>
+            <th>Jornada mañana</th>
+            <th>Jornada tarde</th>
+            <th>Servicio destacado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Lunes</td>
+            <td>7:00 a.m. - 12:00 m.</td>
+            <td>2:00 p.m. - 6:00 p.m.</td>
+            <td>Medicina general, laboratorio</td>
+          </tr>
+          <tr>
+            <td>Martes</td>
+            <td>7:00 a.m. - 12:00 m.</td>
+            <td>2:00 p.m. - 6:00 p.m.</td>
+            <td>Pediatría, vacunación</td>
+          </tr>
+          <tr>
+            <td>Miércoles</td>
+            <td>7:00 a.m. - 12:00 m.</td>
+            <td>2:00 p.m. - 6:00 p.m.</td>
+            <td>Cardiología, laboratorio</td>
+          </tr>
+          <tr>
+            <td>Jueves</td>
+            <td>7:00 a.m. - 12:00 m.</td>
+            <td>2:00 p.m. - 6:00 p.m.</td>
+            <td>Ginecología, psicología</td>
+          </tr>
+          <tr>
+            <td>Viernes</td>
+            <td>7:00 a.m. - 12:00 m.</td>
+            <td>2:00 p.m. - 6:00 p.m.</td>
+            <td>Odontología, fisioterapia</td>
+          </tr>
+          <tr>
+            <td>Sábado</td>
+            <td>8:00 a.m. - 1:00 p.m.</td>
+            <td>-</td>
+            <td>Medicina general y controles</td>
+          </tr>
+          <tr>
+            <td>Domingo y festivos</td>
+            <td colspan="3">Atención de urgencias 24/7.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="seccion" id="contacto">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Contacto y agendamiento</h2>
+      <p class="seccion-subtitulo">
+        Diligencia el formulario o comunícate por nuestros canales de atención.
+      </p>
+
+      <div class="contacto-grid">
+        <form>
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" />
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" />
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Número de contacto" />
+          </div>
+
+          <div class="campo">
+            <label for="servicio">Servicio o especialidad</label>
+            <select id="servicio" name="servicio">
+              <option value="">Selecciona una opción</option>
+              <option value="medicina-general">Medicina general</option>
+              <option value="pediatria">Pediatría</option>
+              <option value="cardiologia">Cardiología</option>
+              <option value="ginecologia">Ginecología</option>
+              <option value="psicologia">Psicología</option>
+              <option value="laboratorio">Laboratorio clínico</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje o motivo de la consulta</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Describe brevemente tu solicitud"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primario">Enviar solicitud</button>
+        </form>
+
+        <div class="info-contacto">
+          <p><strong>Teléfono fijo:</strong> (506) 1238 2257</p>
+          <p><strong>WhatsApp:</strong> +506 4533 8907</p>
+          <p><strong>Dirección:</strong> Calle 00 # 00-00, Barrio Salud, Ciudad.</p>
+          <p><strong>Correo:</strong> contacto@clinicaCIMA.com</p>
+          <span class="badge-urgencias">Urgencias 24 horas: (506) 9871 8409</span>
+          <p style="margin-top: 10px;">
+            También contamos con servicio de telemedicina para consultas generales y de control.
+          </p>
+        </div>
+      </div>
+
+      <!-- TESTIMONIOS -->
+      <div style="margin-top: 30px;">
+        <h3 style="font-size: 18px; color: var(--color-secundario); margin-bottom: 8px;">
+          Opiniones de nuestros pacientes
+        </h3>
+        <div class="testimonios-grid">
+          <div class="testimonio">
+            El personal es muy amable y siempre explican con claridad cada procedimiento. Me siento
+            acompañada en todo mi proceso de salud.
+            <strong>Ana, 53 años</strong>
+          </div>
+          <div class="testimonio">
+            Gracias a la clínica pude controlar mi presión arterial y aprender hábitos más saludables.
+            La atención fue muy completa.
+            <strong>Carlos, 47 años</strong>
+          </div>
+          <div class="testimonio">
+            Llevo a mis hijos a los controles de pediatría y siempre han recibido un trato respetuoso y cariñoso.
+            <strong>Sofia, mamá de dos niños</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="footer-contenido">
+      <span>© 2025 Clínica Vida Sana. Todos los derechos reservados.</span>
+      <span>Sitio web informativo. No reemplaza la consulta médica presencial.</span>
+    </div>
+  </footer>
+</body>
+</html>
